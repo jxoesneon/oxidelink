@@ -719,7 +719,7 @@ fn get_home_light(ctx: State<'_, AppCtx>) -> state::HomeLight {
 #[tauri::command]
 fn get_latency_benchmark(ctx: State<'_, AppCtx>) -> telemetry::LatencyBenchmark {
     let ctrl = ctx.shared.active_controller();
-    let is_usb = ctrl.is_usb();
+    let is_usb = ctrl.connection_type == state::ConnectionType::Usb;
     let lat = (ctrl.connection_quality.latency_ms * 1000.0) as u32;
     let mut bench = telemetry::LatencyBenchmark::default();
     bench.record_sample(if lat > 0 { lat } else { 1200 }, is_usb);
@@ -812,7 +812,7 @@ async fn run_ws_server(addr: &str, tx: broadcast::Sender<IpcEvent>) {
                                 None => continue,
                             };
                             if ws_sink
-                                .send(tokio_tungstenite::tungstenite::Message::Text(json))
+                                .send(tokio_tungstenite::tungstenite::Message::Text(json.into()))
                                 .await
                                 .is_err()
                             {

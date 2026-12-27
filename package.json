@@ -1,6 +1,6 @@
 {
   "name": "oxidelink",
-  "version": "0.2.0",
+  "version": "0.2.12",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -14,16 +14,20 @@
     "tauri": "tauri"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2",
-    "@vitest/coverage-v8": "^5.0.0",
-    "@vitest/ui": "^5.0.0",
+    "@tauri-apps/cli": "^2.12.0",
+    "@vitest/coverage-v8": "^5.0.5",
+    "@vitest/ui": "^5.0.5",
     "jsdom": "^30.0.1",
-    "vite": "^8.3.0",
-    "vitest": "^5.0.0"
+    "vite": "^8.4.4",
+    "vitest": "^5.0.5"
   },
   "dependencies": {
-    "@tauri-apps/plugin-dialog": "^2.7.2",
-    "@tauri-apps/plugin-shell": "^2.3.5",
-    "@tauri-apps/plugin-updater": "2.11.0"
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-shell": "^2.6.0",
+    "@tauri-apps/plugin-updater": "2.14.1"
+  },
+  "overrides": {
+    "source-map-js": ">=1.2.2",
+    "undici": ">=8.12.3"
   }
 }

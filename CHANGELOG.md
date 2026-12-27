@@ -2,6 +2,33 @@
 
 All notable changes to OxideLink are documented in this file.
 
+## [0.2.12] - 2026-12-26
+
+Consolidated security remediation and dependency update release resolving all open CRITICAL, HIGH, MODERATE, and LOW advisories across Rust (`src-tauri`), root npm, and `e2e-tests`.
+
+### Security fixes (Rust / `src-tauri`)
+
+- Upgraded `zip` from `4.6.1` to `9.10.1` via `tauri-plugin-updater` `2.14.1` (CVE-2026-115905 CRITICAL, CVE-2026-115909 HIGH, CVE-2026-115906 MEDIUM)
+- Upgraded `quinn-proto` from `0.11.16` to `0.11.19` (RUSTSEC-2026-0338..0342 HIGH)
+- Upgraded `rustls-webpki` (`0.103.17`), `webpki-roots` (`1.0.12`), and `webpki-root-certs` (`1.0.12`) (CVE-2026-111943 / RUSTSEC-2026-0381..0383)
+- Upgraded `rustls` from `0.23.45` to `0.23.49` (RUSTSEC-2026-0346..0349 / GHSA-vp88-798v-h67f, GHSA-c8m5-c952-6cm4, GHSA-w44r-93j7-qv28, GHSA-h2v8-394m-p7vv)
+- Upgraded `cookie` from `0.18.1` to `0.18.4` (CVE-2026-140014 MEDIUM)
+- Updated `tauri` (`2.13.1`), `tauri-plugin-shell` (`2.6.0`), `tauri-plugin-updater` (`2.14.1`), `serde_json` (`1.0.157`), `tokio` (`1.54.2`), and `log` (`0.4.35`)
+
+### Security fixes (Root npm)
+
+- Upgraded `vite` from `8.3.0` to `8.4.6` (CVE-2026-140097 CRITICAL, CVE-2026-112942 HIGH, CVE-2026-112943..112947)
+- Upgraded `vitest`, `@vitest/ui`, `@vitest/coverage-v8`, and `@vitest/mocker` to `5.1.2` (CVE-2026-112948, CVE-2026-112949, CVE-2026-112950)
+- Upgraded `undici` to `8.14.1` (CVE-2026-109869, CVE-2026-109383, CVE-2026-87018, CVE-2026-109932)
+- Upgraded `source-map-js` to `1.3.0` (CVE-2026-93749 HIGH) and `parse5` to `8.1.1` (CVE-2026-133245 HIGH)
+- Updated `@tauri-apps/cli` (`2.13.1`), `@tauri-apps/plugin-shell` (`2.6.0`), and `@tauri-apps/plugin-updater` (`2.14.1`)
+
+### Security fixes (`/e2e-tests` npm)
+
+- Upgraded `@wdio/cli` (`9.31.9`), `@wdio/local-runner` (`9.31.9`), and `@wdio/mocha-framework` (`9.33.1`)
+- Resolved transitive advisories via overrides and lockfile updates: `undici` (`8.14.1`), `basic-ftp` (`6.2.8`), `brace-expansion` (`5.1.6`), `cross-spawn` (`7.1.2`), `ip-address` (`10.7.8`), `serialize-javascript` (`7.1.6`), `smol-toml` (`1.9.1`), `ws` (`8.23.4`), `css-what` (`8.1.0`), `domutils` (`4.1.2`), `parse5` (`8.1.1`), `glob` (`15.0.16`), and `minimatch` (`11.0.28`), removing vulnerable `fast-xml-parser`
+- `npm audit`: 0 vulnerabilities across root and `e2e-tests`
+
 ## [0.2.0] - 2026-09-02
 
 Initial public release of OxideLink, combining core controller support, output emulation, motion features, and the build pipeline.

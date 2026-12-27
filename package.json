@@ -22,8 +22,8 @@
     "vitest": "^5.0.5"
   },
   "dependencies": {
-    "@tauri-apps/plugin-dialog": "^2.7.2",
-    "@tauri-apps/plugin-shell": "^2.4.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-shell": "^2.6.0",
     "@tauri-apps/plugin-updater": "2.14.1"
   },
   "overrides": {
